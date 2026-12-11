@@ -1,336 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Number Studio – Mixer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Manager PRO — Premium</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{--bg:#f5f6f8;--card:#fff;--navy:#17243a;--text:#263449;--muted:#7b8697;--border:#e7eaf0;--field:#fafbfd;--blue:#3459d5;--blue-soft:#edf1fc;--green:#16845b;--green-soft:#e8f5ee;--amber:#b4690e;--amber-soft:#fdf1e1;--btn-bg:#17243a;--btn-fg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1622;--card:#182233;--navy:#e8edf6;--text:#cdd6e4;--muted:#8d99ad;--border:#263349;--field:#131c2b;--blue:#7d9bff;--blue-soft:#202d52;--green:#4fd1a0;--green-soft:#15312a;--amber:#f0b25c;--amber-soft:#3a2c17;--btn-bg:#e8edf6;--btn-fg:#17243a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1622;--card:#182233;--navy:#e8edf6;--text:#cdd6e4;--muted:#8d99ad;--border:#263349;--field:#131c2b;--blue:#7d9bff;--blue-soft:#202d52;--green:#4fd1a0;--green-soft:#15312a;--amber:#f0b25c;--amber-soft:#3a2c17;--btn-bg:#e8edf6;--btn-fg:#17243a;color-scheme:dark}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:40px 18px 60px}
-.wrapper{max-width:960px;margin:auto}
-button,select,input{font-family:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;gap:10px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{width:43px;height:43px;background:var(--btn-bg);color:var(--btn-fg);border-radius:11px;display:grid;place-items:center;font-size:20px;font-weight:800}
-.brand-name{font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--navy)}
-.brand-sub{color:var(--muted);font-size:11px;margin-top:2px}
-.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
-.intro{margin-bottom:22px}
-.intro h1{font-size:27px;font-weight:700;color:var(--navy);letter-spacing:-.8px}
-.intro p{color:var(--muted);font-size:13px;margin-top:6px}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel,.result-panel,.options{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden}
-.panel-header{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.panel-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.panel:nth-child(2) .dot{background:#9b7acb}
-.mini{display:flex;gap:6px}
-.mini button,.mini label{border:1px solid var(--border);background:var(--field);color:var(--muted);font-size:11px;font-weight:600;padding:5px 9px;border-radius:6px;cursor:pointer}
-.mini button:hover,.mini label:hover{color:var(--text)}
-.panel-body{padding:14px 18px 16px}
-textarea{width:100%;height:190px;resize:vertical;border:1px solid var(--border);background:var(--field);border-radius:8px;padding:12px 14px;outline:none;color:var(--text);font-family:inherit;font-size:13px;line-height:1.9;transition:.2s}
-textarea:focus{border-color:var(--blue)}
-textarea::placeholder{color:var(--muted);opacity:.7}
-.panel-footer{display:flex;justify-content:space-between;padding-top:10px;color:var(--muted);font-size:11px}
-.warn{color:var(--amber);font-weight:600}
-.options{margin-top:18px;padding:16px 18px;display:grid;gap:14px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.row-label{font-size:12px;font-weight:700;color:var(--navy);min-width:78px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{border:1px solid var(--border);background:var(--field);color:var(--text);font-size:12px;font-weight:600;padding:7px 12px;border-radius:7px;cursor:pointer}
-.seg input:checked+label{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
-.seg input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
-.pattern{display:none;align-items:center;gap:8px;font-size:12px}
-.pattern.on{display:flex}
-.pattern input{width:56px;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:6px;padding:6px 8px;font-size:12px}
-.checks{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px}
-.checks label{display:flex;align-items:center;gap:7px;cursor:pointer}
-select{border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:6px;padding:6px 8px;font-size:12px}
-.action-area{display:flex;justify-content:center;padding:24px 0}
-.mix-btn{border:none;background:var(--btn-bg);color:var(--btn-fg);padding:13px 36px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s}
-.mix-btn:hover{transform:translateY(-1px);opacity:.92}
-.mix-btn small{font-size:11px;font-weight:500;opacity:.6}
-.result-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
-.result-heading{font-size:13px;font-weight:700;color:var(--navy)}
-.result-sub{font-size:11px;color:var(--muted);margin-top:3px}
-.result-count{background:var(--blue-soft);color:var(--blue);padding:7px 11px;border-radius:6px;font-size:12px;font-weight:700}
-.result-body{padding:18px 20px}
-#finalResult{height:200px}
-.result-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
-#resultStatus{color:var(--muted);font-size:11px}
-.buttons{display:flex;gap:8px}
-.btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 15px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--field)}
-.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-:root[data-theme="dark"] .btn.primary{color:#0f1622}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0f1622}}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--btn-bg);color:var(--btn-fg);padding:11px 18px;border-radius:8px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast.err{background:#c0392b;color:#fff}
-.footer{text-align:center;padding-top:26px;color:var(--muted);font-size:11px}
-@media(max-width:640px){body{padding:24px 12px 50px}.intro h1{font-size:23px}.panels{grid-template-columns:1fr;gap:12px}.row-label{min-width:100%}.buttons{width:100%}.btn{flex:1}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{
+  --bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#263852;
+  --text:#eef4ff;--muted:#91a4c1;--blue:#5b8cff;--cyan:#45d5e8;
+  --green:#35d39a;--red:#ff667d;--amber:#f5bd58;
+  --shadow:0 18px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+radial-gradient(900px 500px at 8% -10%,rgba(65,111,220,.22),transparent 60%),
+radial-gradient(700px 450px at 100% 0%,rgba(41,197,209,.12),transparent 55%),var(--bg);
+color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:28px 22px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+background:linear-gradient(135deg,#5487ff,#39c9d9);box-shadow:0 8px 25px #3769cc55;font-size:23px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.status{display:flex;align-items:center;gap:8px;color:#9be8cb;border:1px solid #2c705d;background:#12332988;padding:8px 12px;border-radius:30px;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:18px}
+.stat,.panel{background:linear-gradient(145deg,rgba(20,34,56,.96),rgba(13,24,41,.96));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:19px 20px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-28px;top:-35px;background:var(--glow);opacity:.13}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--iconbg);font-size:15px}
+.stat strong{display:block;font-size:29px;letter-spacing:.3px;margin-top:9px;font-weight:750}
+.stat small{color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:17px;align-items:stretch}
+.panel{padding:20px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel-title h2{font-size:15px;margin:0}
+.panel-title p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.pill{font-size:10px;color:#9bbaff;background:#1a3158;border:1px solid #2c4c7c;padding:5px 9px;border-radius:20px;white-space:nowrap}
+textarea{width:100%;min-height:280px;resize:vertical;background:#091321;border:1px solid #2b405e;border-radius:13px;padding:15px;color:#e8f0ff;outline:none;font:12px/1.7 Consolas,monospace;transition:.2s}
+textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5487ff20}
+textarea::placeholder,input::placeholder{color:#667b9b}
+.hint{color:var(--muted);font-size:11px;margin:10px 2px 14px}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:650;font-size:12px;cursor:pointer;color:white;transition:.18s}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+button:active{transform:translateY(0)}
+.primary{background:linear-gradient(120deg,#477df2,#3971dd);box-shadow:0 7px 18px #346cdb35}
+.secondary{background:#1b2d48;border:1px solid #304766;color:#dce8ff}
+.success{background:#14523f;border:1px solid #23765b;color:#9af0ce}
+.danger{background:#482333;border:1px solid #743349;color:#ffb2bf}
+.results{margin-top:17px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:13px}
+.search{flex:1;min-width:0;background:#091321;border:1px solid #2b405e;border-radius:10px;padding:10px 12px;color:var(--text);outline:none}
+.count{font-size:11px;color:var(--muted);white-space:nowrap}
+.table-wrap{overflow:auto;border:1px solid #263a55;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#91a7c7;background:#14243a;text-align:left;padding:12px}
+td{padding:11px 12px;border-top:1px solid #22344d;font-size:12px}
+tr:hover td{background:#16284066}
+.num{font-family:Consolas,monospace;font-weight:650;color:#dce8ff}
+.otp{font-family:Consolas,monospace;font-weight:800;color:#73e7c0;letter-spacing:1.3px;font-size:14px}
+.copy{padding:6px 9px;font-size:10px;border-radius:7px;background:#1d3555;border:1px solid #355276;color:#cfe0ff}
+.empty{text-align:center;color:var(--muted);padding:32px 15px!important}
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.export{padding:12px 10px;text-align:left;background:#14263d;border:1px solid #2c4565;border-radius:11px}
+.export b{display:block;font-size:11px;margin-bottom:3px}
+.export span{font-size:10px;color:var(--muted);font-weight:400}
+.note{margin-top:12px;color:var(--muted);font-size:10px}
+.toast{position:fixed;right:22px;bottom:22px;background:#163c33;border:1px solid #2b8065;color:#b5f5dc;padding:11px 16px;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:5}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:15px}}
+@media(max-width:560px){.wrap{padding:18px 12px 35px}header{align-items:flex-start}.status{font-size:10px;padding:7px 9px}.brand{gap:10px}.logo{width:42px;height:42px}h1{font-size:18px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:13px 15px}.stat strong{font-size:24px}.panel{padding:15px}textarea{min-height:230px}.export-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}}
 </style>
 </head>
 <body>
-<div class="wrapper">
-  <header class="header">
+<div class="wrap">
+  <header>
     <div class="brand">
-      <div class="brand-icon">N</div>
-      <div><div class="brand-name">Number Studio</div><div class="brand-sub">Sequential mixing tool</div></div>
+      <div class="logo">⌁</div>
+      <div><h1>OTP Manager <span style="color:#78a4ff">PRO</span></h1><div class="sub">SMS Extractor · Clean · Copy · Export</div></div>
     </div>
-    <button class="theme-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">◐</button>
+    <div class="status"><span class="dot"></span> Local Processing</div>
   </header>
 
-  <section class="intro">
-    <h1>Number Mixer</h1>
-    <p>Combine two number lists in the order you choose. Separate numbers with a new line, space or comma.</p>
+  <section class="stats">
+    <div class="stat" style="--glow:#5b8cff;--iconbg:#1b3560">
+      <div class="stat-head"><span>Total SMS</span><span class="stat-icon">▤</span></div>
+      <strong id="totalSms">0</strong><small>পেস্ট করা মেসেজ</small>
+    </div>
+    <div class="stat" style="--glow:#45d5e8;--iconbg:#153b49">
+      <div class="stat-head"><span>Unique Numbers</span><span class="stat-icon">♙</span></div>
+      <strong id="totalNumbers">0</strong><small>ডুপ্লিকেট বাদে নম্বর</small>
+    </div>
+    <div class="stat" style="--glow:#35d39a;--iconbg:#174638">
+      <div class="stat-head"><span>OTP Extracted</span><span class="stat-icon">✓</span></div>
+      <strong id="totalOtp">0</strong><small>সফলভাবে পাওয়া OTP</small>
+    </div>
   </section>
 
-  <section class="panels">
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-title"><span class="dot"></span>First list</div>
-        <div class="mini">
-          <label for="file1">Open file</label><input type="file" id="file1" accept=".txt,.csv" hidden>
-          <button type="button" data-clear="listOne">Clear</button>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-title"><div><h2>SMS Import</h2><p>একসাথে একাধিক SMS পেস্ট করুন</p></div><span class="pill">TXT / RAW SMS</span></div>
+      <textarea id="smsInput" spellcheck="false" placeholder="📩 New SMS&#10;To: 393780209632&#10;From: Facebook&#10;&lt;#&gt; 47276 is your Facebook code&#10;H29Q+Fsn4Sr&#10;Italy Spusu · Dec 11 · 05:51 UTC"></textarea>
+      <div class="hint">To: লাইনের ফোন নম্বর এবং SMS-এর verification code স্বয়ংক্রিয়ভাবে শনাক্ত হবে। একই নম্বর একাধিকবার থাকলে একবারই রাখা হবে।</div>
+      <div class="actions">
+        <button class="primary" id="extractBtn">✦ Extract OTP</button>
+        <button class="secondary" id="sampleBtn">Load Sample</button>
+        <button class="danger" id="clearBtn">Clear All</button>
+      </div>
+      <div class="note">আপনার SMS এই পেজের ব্রাউজারেই প্রসেস হয়; কোনো সার্ভারে পাঠানো হয় না।</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><div><h2>Export Center</h2><p>প্রয়োজন অনুযায়ী TXT ডাউনলোড করুন</p></div><span class="pill">.TXT FILE</span></div>
+      <div style="border:1px solid #2b405e;background:#091523;border-radius:13px;padding:15px">
+        <div style="font-size:11px;color:#9eb2d0;margin-bottom:8px">ALL DATA FORMAT</div>
+        <div style="font:700 15px Consolas,monospace;color:#78e7c1">+393780984004|46893</div>
+        <div style="font-size:10px;color:#7187a6;margin-top:7px">Phone number + pipe separator + OTP · প্রতি লাইনে একটি রেকর্ড</div>
+      </div>
+      <div class="export-grid">
+        <button class="export" id="exportAll"><b>↓ All Data</b><span>+Phone|OTP</span></button>
+        <button class="export" id="exportNumbers"><b>↓ Numbers</b><span>শুধু +Phone</span></button>
+        <button class="export" id="exportOtps"><b>↓ OTP Only</b><span>শুধু OTP code</span></button>
+      </div>
+      <div class="note">ডাউনলোডে কোনো header বা অতিরিক্ত লেখা যোগ হবে না।</div>
+      <div class="results">
+        <div class="panel-title" style="margin:18px 0 10px"><div><h2>Extracted Results</h2><p>নম্বর ও OTP কপি করুন</p></div></div>
+        <div class="toolbar"><input id="searchInput" class="search" placeholder="Search number or OTP..."><span class="count" id="resultCount">0 records</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>#</th><th>Phone Number</th><th>OTP</th><th>Copy</th></tr></thead>
+          <tbody id="resultBody"><tr><td class="empty" colspan="4">এখনো কোনো ডাটা নেই — SMS পেস্ট করে Extract OTP চাপুন।</td></tr></tbody></table>
         </div>
       </div>
-      <div class="panel-body">
-        <textarea id="listOne" placeholder="Enter your first numbers…"></textarea>
-        <div class="panel-footer"><span id="warnOne"></span><span id="countOne">0 numbers</span></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-title"><span class="dot"></span>Second list</div>
-        <div class="mini">
-          <label for="file2">Open file</label><input type="file" id="file2" accept=".txt,.csv" hidden>
-          <button type="button" data-clear="listTwo">Clear</button>
-        </div>
-      </div>
-      <div class="panel-body">
-        <textarea id="listTwo" placeholder="Enter your second numbers…"></textarea>
-        <div class="panel-footer"><span id="warnTwo"></span><span id="countTwo">0 numbers</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="options">
-    <div class="row">
-      <span class="row-label">Mix style</span>
-      <div class="seg" id="modeSeg">
-        <input type="radio" name="mode" id="m1" value="alternate" checked><label for="m1">Alternate (A, B, A, B)</label>
-        <input type="radio" name="mode" id="m2" value="pattern"><label for="m2">Pattern</label>
-        <input type="radio" name="mode" id="m3" value="append"><label for="m3">A then B</label>
-        <input type="radio" name="mode" id="m4" value="shuffle"><label for="m4">Shuffle</label>
-      </div>
-      <div class="pattern" id="patternBox">
-        Take <input type="number" id="takeA" min="1" value="2"> from A, then <input type="number" id="takeB" min="1" value="1"> from B
-      </div>
-    </div>
-    <div class="row">
-      <span class="row-label">Clean up</span>
-      <div class="checks">
-        <label><input type="checkbox" id="optDup"> Remove duplicates</label>
-        <label><input type="checkbox" id="optNum"> Keep numbers only</label>
-        <label><input type="checkbox" id="optSort"> Sort result</label>
-      </div>
-    </div>
-    <div class="row">
-      <span class="row-label">Output</span>
-      <label class="checks" style="gap:8px">Separator
-        <select id="sep">
-          <option value="\n">New line</option>
-          <option value=", ">Comma</option>
-          <option value=" ">Space</option>
-          <option value="\t">Tab</option>
-        </select>
-      </label>
-      <button type="button" class="btn" id="swapBtn">⇅ Swap lists</button>
-    </div>
-  </section>
-
-  <div class="action-area">
-    <button class="mix-btn" id="mixBtn"><span>⇄</span> Mix numbers <small>Ctrl + Enter</small></button>
-  </div>
-
-  <section class="result-panel">
-    <div class="result-header">
-      <div><div class="result-heading">Final result</div><div class="result-sub">Your combined number sequence</div></div>
-      <div class="result-count" id="totalCount">0 total</div>
-    </div>
-    <div class="result-body">
-      <textarea id="finalResult" readonly placeholder="Your final result will appear here…"></textarea>
-      <div class="result-actions">
-        <span id="resultStatus">Waiting for input</span>
-        <div class="buttons">
-          <button class="btn" id="clearBtn">Clear all</button>
-          <button class="btn primary" id="copyBtn">Copy result</button>
-          <button class="btn" id="dlBtn">Download</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">Number Studio · Simple, precise, efficient</footer>
+    </section>
+  </main>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div class="toast" id="toast"></div>
 <script>
 const $ = id => document.getElementById(id);
-const one = $("listOne"), two = $("listTwo"), out = $("finalResult");
-let toastTimer;
-
-function toast(msg, err) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.className = "toast show" + (err ? " err" : "");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.className = "toast", 2400);
+let records = [];
+function notify(msg){
+  const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2200);
 }
-
-const isNum = x => x !== "" && Number.isFinite(Number(x));
-const getItems = v => v.split(/[\s,;]+/).filter(Boolean);
-const plural = n => n + (n === 1 ? " number" : " numbers");
-
-function updateCounts() {
-  [[one, "countOne", "warnOne"], [two, "countTwo", "warnTwo"]].forEach(([el, c, w]) => {
-    const items = getItems(el.value);
-    const bad = items.filter(x => !isNum(x)).length;
-    $(c).textContent = plural(items.length);
-    $(w).textContent = bad ? bad + " not a number" : "";
-    $(w).className = bad ? "warn" : "";
-  });
+function normalizePhone(v){
+  let p=(v||'').replace(/[^\d+]/g,'');
+  if(!p)return '';
+  p=p.replace(/^\+?/,'');
+  return '+'+p;
 }
-one.addEventListener("input", updateCounts);
-two.addEventListener("input", updateCounts);
-
-document.querySelectorAll('input[name="mode"]').forEach(r =>
-  r.addEventListener("change", () =>
-    $("patternBox").classList.toggle("on", document.querySelector('input[name="mode"]:checked').value === "pattern")));
-
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+function extractMessages(raw){
+  const blocks=raw.split(/(?=📩\s*New SMS|(?=To:\s*\+?\d))/g).filter(x=>x.trim());
+  const found=[];
+  for(const block of blocks){
+    const pm=block.match(/^\s*To:\s*(\+?[\d][\d\s().-]{5,})/mi);
+    if(!pm)continue;
+    const phone=normalizePhone(pm[1]);
+    let om=block.match(/<#>\s*(\d{4,8})/i);
+    if(!om)om=block.match(/\b(\d{4,8})\s+is your\s+(?:Facebook|WhatsApp|Instagram|verification|security)?\s*(?:code|OTP)\b/i);
+    if(!om)om=block.match(/\b(?:code|OTP)\s*(?:is|:)?\s*(\d{4,8})\b/i);
+    if(!om)continue;
+    found.push({phone,otp:om[1]});
   }
-  return a;
+  // Also handle a pasted single SMS even if its heading is absent.
+  if(!found.length){
+    const pm=raw.match(/To:\s*(\+?[\d][\d\s().-]{5,})/i);
+    const om=raw.match(/<#>\s*(\d{4,8})/i)||raw.match(/\b(\d{4,8})\s+is your\s+\w+\s+(?:code|OTP)\b/i);
+    if(pm&&om)found.push({phone:normalizePhone(pm[1]),otp:om[1]});
+  }
+  return found;
 }
-
-function mix() {
-  let a = getItems(one.value), b = getItems(two.value);
-  if (!a.length || !b.length) { toast("Enter numbers in both lists first.", true); return; }
-
-  let removed = 0;
-  if ($("optNum").checked) {
-    const before = a.length + b.length;
-    a = a.filter(isNum); b = b.filter(isNum);
-    removed = before - a.length - b.length;
-    if (!a.length || !b.length) { toast("One list has no valid numbers.", true); return; }
-  }
-
-  const mode = document.querySelector('input[name="mode"]:checked').value;
-  let res = [];
-  if (mode === "alternate") {
-    const max = Math.max(a.length, b.length);
-    for (let i = 0; i < max; i++) { if (i < a.length) res.push(a[i]); if (i < b.length) res.push(b[i]); }
-  } else if (mode === "pattern") {
-    const ta = Math.max(1, parseInt($("takeA").value) || 1), tb = Math.max(1, parseInt($("takeB").value) || 1);
-    let i = 0, j = 0;
-    while (i < a.length || j < b.length) {
-      res.push(...a.slice(i, i + ta)); i += ta;
-      res.push(...b.slice(j, j + tb)); j += tb;
-    }
-  } else if (mode === "append") {
-    res = a.concat(b);
-  } else {
-    res = shuffle(a.concat(b));
-  }
-
-  let dups = 0;
-  if ($("optDup").checked) {
-    const seen = new Set(), before = res.length;
-    res = res.filter(x => !seen.has(x) && seen.add(x));
-    dups = before - res.length;
-  }
-  if ($("optSort").checked) {
-    res.sort((x, y) => (isNum(x) && isNum(y)) ? Number(x) - Number(y) : x.localeCompare(y));
-  }
-
-  out.value = res.join($("sep").value);
-  $("totalCount").textContent = res.length + " total";
-  const notes = [];
-  if (dups) notes.push(dups + " duplicate" + (dups > 1 ? "s" : "") + " removed");
-  if (removed) notes.push(removed + " invalid skipped");
-  $("resultStatus").textContent = "Mix completed" + (notes.length ? " · " + notes.join(", ") : "");
+function render(){
+  const q=$('searchInput').value.trim().toLowerCase();
+  const visible=records.filter(x=>x.phone.toLowerCase().includes(q)||x.otp.includes(q));
+  $('totalNumbers').textContent=records.length;
+  $('totalOtp').textContent=records.length;
+  $('resultCount').textContent=visible.length+' records';
+  $('resultBody').innerHTML=visible.length?visible.map((x,i)=>`<tr>
+    <td style="color:#8298b8">${String(records.indexOf(x)+1).padStart(2,'0')}</td>
+    <td class="num">${x.phone}</td><td class="otp">${x.otp}</td>
+    <td><button class="copy" data-copy-phone="${x.phone}">Phone</button> <button class="copy" data-copy-otp="${x.otp}">OTP</button></td>
+  </tr>`).join(''):'<tr><td class="empty" colspan="4">কোনো matching result পাওয়া যায়নি।</td></tr>';
 }
-
-$("mixBtn").addEventListener("click", mix);
-document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") mix(); });
-$("sep").addEventListener("change", () => { if (out.value) mix(); });
-
-$("swapBtn").addEventListener("click", () => {
-  [one.value, two.value] = [two.value, one.value];
-  updateCounts();
-  toast("Lists swapped");
+function extract(){
+  const raw=$('smsInput').value;
+  if(!raw.trim()){notify('আগে SMS পেস্ট করুন');return}
+  const parsed=extractMessages(raw);
+  const map=new Map();
+  parsed.forEach(x=>{if(!map.has(x.phone))map.set(x.phone,x)});
+  records=[...map.values()];
+  $('totalSms').textContent=(raw.match(/📩\s*New SMS/gi)||[]).length||parsed.length;
+  render();
+  notify(records.length?`${records.length}টি unique OTP পাওয়া গেছে`:'কোনো OTP পাওয়া যায়নি');
+}
+async function copyText(value){
+  try{await navigator.clipboard.writeText(value)}
+  catch(e){const ta=document.createElement('textarea');ta.value=value;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  notify('Copied: '+value);
+}
+function download(name,content){
+  if(!records.length){notify('ডাউনলোড করার মতো ডাটা নেই');return}
+  const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+$('extractBtn').addEventListener('click',extract);
+$('clearBtn').addEventListener('click',()=>{
+  $('smsInput').value='';$('searchInput').value='';records=[];
+  $('totalSms').textContent='0';render();notify('সব ডাটা ক্লিয়ার করা হয়েছে');
 });
+$('sampleBtn').addEventListener('click',()=>{
+  $('smsInput').value=`📩 New SMS
+To: 393780209632
+From: Facebook
+<#> 47276 is your Facebook code
+H29Q+Fsn4Sr
+Italy Spusu · Dec 11 · 05:51 UTC
 
-document.querySelectorAll("[data-clear]").forEach(b => b.addEventListener("click", () => {
-  $(b.dataset.clear).value = ""; updateCounts();
-}));
-
-[["file1", one], ["file2", two]].forEach(([id, el]) => {
-  $(id).addEventListener("change", e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    const r = new FileReader();
-    r.onload = () => { el.value = String(r.result).trim(); updateCounts(); toast("File loaded"); };
-    r.readAsText(f);
-    e.target.value = "";
-  });
+📩 New SMS
+To: 393780543617
+From: Facebook
+<#> 84334 is your Facebook code
+Italy Spusu · Dec 11 · 05:52 UTC`;
+  notify('Sample SMS যোগ হয়েছে');
 });
-
-$("copyBtn").addEventListener("click", async () => {
-  if (!out.value) { toast("There is no result to copy yet.", true); return; }
-  try {
-    await navigator.clipboard.writeText(out.value);
-  } catch (e) {
-    out.removeAttribute("readonly"); out.select(); document.execCommand("copy"); out.setAttribute("readonly", "");
-  }
-  $("resultStatus").textContent = "Copied to clipboard";
-  toast("Copied");
+$('searchInput').addEventListener('input',render);
+$('resultBody').addEventListener('click',e=>{
+  const p=e.target.dataset.copyPhone,o=e.target.dataset.copyOtp;
+  if(p)copyText(p);if(o)copyText(o);
 });
-
-$("dlBtn").addEventListener("click", () => {
-  if (!out.value) { toast("There is no result to download yet.", true); return; }
-  const blob = new Blob([out.value], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = "final-numbers.txt";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
-
-$("clearBtn").addEventListener("click", () => {
-  one.value = two.value = out.value = "";
-  updateCounts();
-  $("totalCount").textContent = "0 total";
-  $("resultStatus").textContent = "Waiting for input";
-});
-
-$("themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-});
+$('exportAll').addEventListener('click',()=>download('otp_all.txt',records.map(x=>`${x.phone}|${x.otp}`).join('\r\n')));
+$('exportNumbers').addEventListener('click',()=>download('otp_numbers.txt',records.map(x=>x.phone).join('\r\n')));
+$('exportOtps').addEventListener('click',()=>download('otp_only.txt',records.map(x=>x.otp).join('\r\n')));
+render();
 </script>
 </body>
 </html>
